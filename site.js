@@ -23,10 +23,11 @@ if(form){
  const now=new Date()
  date.min=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10)
  function sync(){
-  const visa=trip.value==='visa'
+  const visa=['visa','china-l','china-q2','china-stay'].includes(trip.value)
   document.querySelector('#group').hidden=travellers.disabled=visa
   document.querySelector('.lang').search=trip.value?'?trip='+trip.value:''
-  message.placeholder=visa?(zh?'现居国家或地区、访问目的和预计停留时间':'Country of residence, purpose and length of stay'):(zh?'请告诉我们你的计划和需要。':'Tell us about your plans and preferences.')
+  const chinaTrip=['china-all','china','pudong','guilin'].includes(trip.value)
+  message.placeholder=chinaTrip?(zh?'想去的城市、旅行天数、兴趣及签证需求':'Cities, trip length, interests and any visa needs'):trip.value.startsWith('china-')?(zh?'护照签发国家或地区、来华目的及停留时间，请勿填写护照号码。':'Passport country or region, purpose and length of stay. No passport numbers.'):visa?(zh?'现居国家或地区、访问目的和预计停留时间':'Country of residence, purpose and length of stay'):(zh?'请告诉我们你的计划和需要。':'Tell us about your plans and preferences.')
  }
  trip.onchange=sync
  sync()
